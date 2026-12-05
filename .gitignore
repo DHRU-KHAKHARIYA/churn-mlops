@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
+# MLflow (local tracking store)
+mlflow.db
+mlruns/
+mlartifacts/
