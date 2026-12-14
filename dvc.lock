@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/customers.csv
       hash: md5
-      md5: 9006d1924cf0f7dacc4f1a5eedb22610
-      size: 319495
+      md5: 32310455cb8eddecaea225deaa6c04b2
+      size: 330710
     - path: src/churn/prepare.py
       hash: md5
       md5: cc82dbad6e165c5b80ea4ec889da9351
@@ -25,19 +25,19 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: f86377f92ac31c3eb6c6402540497f03
+      size: 65585
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 69268617f60550df6297122c035d7a45
+      size: 263624
   train:
     cmd: python -m churn.train
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 69268617f60550df6297122c035d7a45
+      size: 263624
     - path: src/churn/features.py
       hash: md5
       md5: 7050d4c9fb24874c8e294d5e656db870
@@ -63,22 +63,22 @@ stages:
     outs:
     - path: models/metadata.json
       hash: md5
-      md5: a066e221d2f9bc0062d24cc527777a41
+      md5: d6ce360a7afdb218b76bdca8e1d9f831
       size: 509
     - path: models/model.joblib
       hash: md5
-      md5: fedd55ff76100197c6300778dccfbb00
+      md5: 23a117b3f49e0572c3b202d0183fea97
       size: 4833
   evaluate:
     cmd: python -m churn.evaluate
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: f86377f92ac31c3eb6c6402540497f03
+      size: 65585
     - path: models/model.joblib
       hash: md5
-      md5: fedd55ff76100197c6300778dccfbb00
+      md5: 23a117b3f49e0572c3b202d0183fea97
       size: 4833
     - path: src/churn/evaluate.py
       hash: md5
@@ -92,5 +92,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: d66e3d39288b8a421e7f0d213dbe6004
-      size: 111
+      md5: 7a23be0ae070b66f55238774714c54cd
+      size: 109
