@@ -87,10 +87,10 @@ stages:
     params:
       params.yaml:
         evaluate:
-          threshold: 0.5
+          threshold: 0.4
           min_roc_auc: 0.75
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 7a23be0ae070b66f55238774714c54cd
-      size: 109
+      md5: 5736067c798950bf06164d19cad719e0
+      size: 111
